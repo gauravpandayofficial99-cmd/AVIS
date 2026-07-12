@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/ai-chat/route": "app/api/ai-chat/route.js",
+  "/api/contact/route": "app/api/contact/route.js",
+  "/api/estimates/route": "app/api/estimates/route.js",
+  "/api/newsletter/route": "app/api/newsletter/route.js",
+  "/api/projects/route": "app/api/projects/route.js",
+  "/api/route": "app/api/route.js",
+  "/page": "app/page.js"
+}

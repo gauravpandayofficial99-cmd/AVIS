@@ -1,0 +1,9 @@
+{
+    "github.gitAuthentication": true,
+    "github.codespaces.defaultExtensions": [
+        
+        "GitHub.codespaces",
+        "GitHub.vscode-pull-request-github",
+        "Github.copilot"
+    ]
+}

@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContactInquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String?
+  message     String
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  description   String
+  category      String   // Residential, Commercial, Industrial, Infrastructure
+  location      String
+  budget        String?
+  timeline      String?
+  status        String   @default("completed") // ongoing, completed
+  progress      Int      @default(0)
+  clientName    String?
+  projectManager String?
+  materials     String?
+  featured      Boolean  @default(false)
+  imageUrl      String?
+  completedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  milestones    ProjectMilestone[]
+  photos        ProjectPhoto[]
+}
+
+model ProjectMilestone {
+  id          String   @id @default(cuid())
+  projectId   String
+  title       String
+  description String?
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  order       Int      @default(0)
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+}
+
+model ProjectPhoto {
+  id        String   @id @default(cuid())
+  projectId String
+  url       String
+  caption   String?
+  order     Int      @default(0)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model BlogPost {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  excerpt   String?
+  content   String
+  category  String
+  imageUrl  String?
+  published Boolean  @default(false)
+  author    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TeamMember {
+  id           String   @id @default(cuid())
+  name         String
+  position     String
+  department   String
+  bio          String?
+  imageUrl     String?
+  linkedin     String?
+  experience   String?
+  qualification String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  position  String?
+  company   String?
+  content   String
+  rating    Int      @default(5)
+  imageUrl  String?
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CareerListing {
+  id          String   @id @default(cuid())
+  title       String
+  department  String
+  location    String
+  type        String   // Full-time, Part-time, Internship
+  description String
+  requirements String?
+  salary      String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsletterSubscription {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model CostEstimate {
+  id          String   @id @default(cuid())
+  projectType String
+  landArea    String
+  floors      Int
+  quality     String
+  name        String?
+  email       String?
+  phone       String?
+  estimatedCost String?
+  createdAt   DateTime @default(now())
+}

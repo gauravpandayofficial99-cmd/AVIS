@@ -1,0 +1,3 @@
+module.exports=[55900,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(60929);a.n(d("[project]/Downloads/avis-construction/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},46980,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(60929);a.n(d("[project]/Downloads/avis-construction/node_modules/next/dist/client/components/builtin/global-error.js"))},75393,a=>{"use strict";a.i(55900);var b=a.i(46980);a.n(b)},57186,a=>{a.n(a.i(75393))}];
+
+//# sourceMappingURL=0nxt_next_dist_client_components_builtin_global-error_0flpy-l.js.map
